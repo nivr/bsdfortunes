@@ -1,0 +1,29 @@
+Package: bsdfortunes
+Title: Random Fortunes from the Classic Unix Fortune Files
+Version: 0.1.0
+Authors@R:
+    person("Nicholas", "Van Ryn", , "user@domain.tld", role = c("aut", "cre"))
+Description: Prints a random fortune (an aphorism, quip, or quote) drawn from
+    the historical Unix and BSD 'fortune' collections, spanning Version 7,
+    Version 8, and 32V Unix, the Berkeley Software Distribution (2.9BSD through
+    4.4BSD), and Net2, plus the Zippy and Star Trek sets. The bundled material
+    is a curated subset of the originals, with the ROT13-encoded offensive sets,
+    the limerick set, and entries that are offensive by contemporary standards
+    removed; the remaining material is historical and may still contain dated
+    content.
+License: MIT + file LICENSE
+URL: https://github.com/nivr/bsdfortunes
+BugReports: https://github.com/nivr/bsdfortunes/issues
+Copyright: file inst/COPYRIGHTS
+Encoding: UTF-8
+Language: en-US
+Roxygen: list(markdown = TRUE)
+Depends:
+    R (>= 4.0)
+Suggests:
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.0.0

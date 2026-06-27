@@ -1,0 +1,69 @@
+---
+title: "The history of the fortune files"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{The history of the fortune files}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+`fortune` is a small Unix program that prints a random message --- an aphorism,
+quip, or quote --- from a collection of text files. It dates back to at least
+Version 7 Unix (1979) and was often wired into login or logout scripts. This
+package bundles the historical fortune files; this vignette sketches where they
+came from.
+
+## The `%`-delimited format
+
+Early versions picked a random line from a flat text file. To allow multi-line
+entries, the BSD version (developed by Ken Arnold) adopted a simple convention
+still in use today: entries are stored one after another, separated by a line
+containing a single `%`. A companion program, `strfile`, built an index so that
+`fortune` could jump to a random entry without reading the whole file.
+
+## The collections
+
+The collections bundled here span Version 7, Version 8, and 32V Unix, the
+Berkeley Software Distribution (3BSD through 4.4BSD, plus 2.9BSD and 2.11BSD),
+and the Net2 release. Their entries fall into a few sets:
+
+- **`fortunes`** / **`fortunes2`** --- the main collections: humor, philosophy,
+  and computing lore.
+- **`startrek`** --- lines from the original Star Trek series.
+- **`zippy`** --- quotes attributed to the comic-strip character Zippy the
+  Pinhead.
+
+Two sets are deliberately excluded: the ROT13-encoded "offensive" (`-o`) files,
+which modern distributions have long restricted, and the `limerick` set.
+
+## In this package
+
+`bsdfortunes` ships a **curated subset** of the above. Beyond dropping the `-o`
+and limerick sets, a small number of individual entries that are offensive by
+contemporary standards (slurs, and jokes trivializing sexual violence) were
+removed; the rest is unedited. Because the BSD releases were cumulative, about
+half of all entries were exact duplicates across files --- these are collapsed,
+so each distinct fortune is equally likely. The result is parsed once, when the
+package is built, and stored as a single corpus.
+
+```{r}
+library(bsdfortunes)
+
+fortune()
+```
+
+## Provenance
+
+The V7 and 32V files come from Unix distributions covered by the Caldera
+International ancient-Unix grant (2002); the V8 (Eighth Edition) file was
+released by Alcatel-Lucent (Nokia Bell Labs) in 2017; the BSD files are from the
+Berkeley Software Distribution. The Zippy and Star Trek sets were distributed
+historically with the BSD fortune archives. See `inst/COPYRIGHTS` in the package
+source for full licensing details.
